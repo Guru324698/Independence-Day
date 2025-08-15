@@ -1,0 +1,135 @@
+:root {
+  --saffron: #FF9933;
+  --white: #ffffff;
+  --green: #138808;
+  --chakra-blue: #000080;
+  --text-dark: #212529;
+  --muted: #6c757d;
+}
+
+/* General */
+.section-heading {
+  letter-spacing: 0.06em;
+}
+.brand-accent {
+  color: var(--chakra-blue) !important;
+}
+
+/* Navbar */
+.navbar .nav-link.active {
+  color: var(--chakra-blue) !important;
+  font-weight: 600;
+  border-bottom: 2px solid var(--chakra-blue);
+}
+.navbar .nav-link {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Hero (Indian flag bands + chakra) */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 6rem;
+  color: var(--text-dark);
+  background-color: var(--white);
+}
+.flag-bands {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--saffron) 0%,
+      var(--saffron) 33.333%,
+      var(--white) 33.333%,
+      var(--white) 66.666%,
+      var(--green) 66.666%,
+      var(--green) 100%
+    );
+  opacity: 0.15;
+}
+.chakra-wrap {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(38vw, 420px);
+  pointer-events: none;
+}
+.chakra-svg {
+  width: 100%;
+  height: auto;
+}
+
+.btn-chakra {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--chakra-blue);
+  --bs-btn-border-color: var(--chakra-blue);
+  --bs-btn-hover-bg: #001060;
+  --bs-btn-hover-border-color: #001060;
+  --bs-btn-focus-shadow-rgb: 0,0,128;
+}
+
+/* Highlights */
+.highlight-card {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,.08);
+}
+.highlight-card .emoji {
+  font-size: 1.6rem;
+}
+
+/* Schedule table */
+.schedule-table thead th {
+  background: linear-gradient(90deg, var(--saffron), var(--white), var(--green));
+  color: #222;
+  border-bottom-width: 0;
+}
+.schedule-table tbody tr td:first-child {
+  font-weight: 600;
+  color: var(--chakra-blue);
+}
+
+/* Gallery */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,.06);
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,.0), rgba(0,0,0,.15));
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.04);
+  opacity: 0.95;
+}
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* Footer */
+.footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.footer .organized-by {
+  color: var(--chakra-blue);
+}
